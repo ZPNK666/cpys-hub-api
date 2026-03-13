@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cpys-hub-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: GUILD_ID
+        sync: false
